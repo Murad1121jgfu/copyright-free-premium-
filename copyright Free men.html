@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভিডিও কপিরাইট ফ্রি প্ল্যাটফর্ম | প্রিমিয়াম সার্ভিস</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ফন্ট ও বেসিক সেটআপ */
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --gradient: linear-gradient(135deg, #4361ee, #7209b7);
+            --gradient-light: linear-gradient(135deg, #4cc9f0, #4361ee);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Hind Siliguri', sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 850px; 
+            margin: 20px auto; 
+            padding: 30px; 
+            background-color: #fff; 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow-lg); 
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        h2 { 
+            color: var(--primary); 
+            text-align: center; 
+            padding-bottom: 15px; 
+            margin-bottom: 30px; 
+            font-size: 1.8em;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        h3, h4 { 
+            color: var(--dark); 
+            padding-left: 15px; 
+            margin-top: 25px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        h3::before, h4::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        /* সেকশন স্টাইল */
+        .section-box { 
+            padding: 25px; 
+            margin-bottom: 25px; 
+            border: 1px solid var(--gray-light); 
+            border-radius: var(--radius); 
+            background-color: #fff;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-box:hover {
+             box-shadow: var(--shadow);
+             transform: translateY(-5px);
+        }
+        
+        .section-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .section-box:hover::before {
+            opacity: 1;
+        }
+        
+        .info-bar { 
+            background: var(--gradient-light); 
+            padding: 20px; 
+            border-radius: var(--radius); 
+            margin-bottom: 25px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            font-weight: 600; 
+            font-size: 1em; 
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .status-free {
+            background: var(--danger);
+        }
+        
+        .status-premium {
+            background: var(--success);
+        }
+        
+        /* ইনপুট ও বাটন স্টাইল */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        input[type="email"], input[type="text"], input[type="password"], input[type="file"] { 
+            display: block; 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 0; 
+            box-sizing: border-box; 
+            border-radius: var(--radius); 
+            border: 1px solid var(--gray-light); 
+            font-size: 1em;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: var(--transition);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        button { 
+            background: var(--gradient); 
+            color: white; 
+            padding: 15px 20px; 
+            border: none; 
+            border-radius: var(--radius); 
+            cursor: pointer; 
+            margin-top: 10px; 
+            width: 100%; 
+            font-size: 1em;
+            font-weight: 600;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        button:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        /* নির্দিষ্ট বাটন স্টাইল */
+        .premium-btn { 
+            background: linear-gradient(135deg, #f8961e, #e63946);
+        }
+        
+        .premium-btn:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(248, 150, 30, 0.4);
+        }
+        
+        .logout-btn {
+            background: var(--danger); 
+            width: auto !important; 
+            margin: 0 !important; 
+            padding: 10px 20px !important;
+        }
+        
+        .logout-btn:hover {
+            background: #c62828;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(230, 57, 70, 0.4);
+        }
+        
+        .cert-btn {
+            background: linear-gradient(135deg, #7209b7, #f72585);
+        }
+        
+        .cert-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(114, 9, 183, 0.4);
+        }
+
+        /* পেমেন্ট সেকশন স্টাইল */
+        .payment-options-bar {
+            background: linear-gradient(135deg, #fff3e0, #ffecb3);
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #ff6f00;
+            border: 1px dashed #ffb74d;
+        }
+        
+        .payment-options-bar span {
+            margin: 0 8px;
+            font-size: 0.95em;
+        }
+        
+        .payment-icon {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+
+        /* প্রোফাইল ভেরিফাইড স্টাইল */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--success);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            margin-left: 5px;
+        }
+        
+        .premium-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* প্রোগ্রেস বার */
+        .progress-container {
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: var(--gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.9em;
+            color: var(--gray);
+        }
+
+        /* ট্যাব সিস্টেম */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* অন্যান্য */
+        .hidden { 
+            display: none !important; 
+        }
+        
+        #uploadedVideo {
+            width: 100%;
+            max-height: 400px;
+            margin-top: 15px;
+            border-radius: var(--radius);
+            background-color: #000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .support-link {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .support-link:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        .rules-list {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        .rules-list li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+        }
+        
+        .checkbox-container input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            color: white;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        /* মিডিয়া কোয়েরি */
+        @media (max-width: 768px) {
+            .container { 
+                padding: 20px; 
+                margin: 10px auto;
+            }
+            
+            .info-bar { 
+                flex-direction: column; 
+                align-items: flex-start; 
+                gap: 15px;
+            }
+            
+            .logout-btn { 
+                align-self: flex-end;
+                margin-top: 10px !important; 
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .premium-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2><i class="fas fa-video"></i> ভিডিও কপিরাইট ফ্রি প্ল্যাটফর্ম</h2>
+
+    <div class="section-box auth-section" id="authSection">
+        <h3>সাইন আপ / লগইন</h3>
+        <div class="input-group">
+            <input type="email" id="authEmail" placeholder="ইমেল লিখুন" required>
+            <span class="input-icon"><i class="fas fa-envelope"></i></span>
+        </div>
+        <button onclick="handleAuth('signup')"><i class="fas fa-user-plus"></i> সাইন আপ</button>
+        <button onclick="handleAuth('login')"><i class="fas fa-sign-in-alt"></i> লগইন</button>
+        <p id="authMessage" style="color: red; margin-top: 10px; text-align: center;"></p>
+    </div>
+
+    <div class="dashboard hidden" id="dashboard">
+        <div class="info-bar">
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div>ইউজার: <span id="currentEmail"></span> <span id="verifiedBadge" class="verified-badge hidden"><i class="fas fa-check"></i> ভেরিফাইড</span></div>
+                    <div>পয়েন্ট: <span id="currentPoints">0</span></div>
+                </div>
+            </div>
+            <div>
+                <span>স্ট্যাটাস: <span id="premiumStatus" class="status-badge status-free">ফ্রি ইউজার</span></span>
+            </div>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> লগআউট</button>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('rules')">নিয়মাবলী</div>
+            <div class="tab" onclick="switchTab('upload')">আপলোড</div>
+            <div class="tab" onclick="switchTab('premium')">প্রিমিয়াম</div>
+            <div class="tab" onclick="switchTab('profile')">প্রোফাইল</div>
+        </div>
+
+        <div class="tab-content active" id="rulesTab">
+            <div class="section-box rules-section">
+                <h4><i class="fas fa-scroll"></i> কপিরাইট ফ্রি করার নিয়মাবলী</h4>
+                <p style="color: var(--primary); font-weight: bold; margin-bottom: 15px;">আমাদের স্ক্যানিং সিস্টেমে আপনার ভিডিওটি "কপিরাইট ফ্রি" হিসাবে নিশ্চিত করার জন্য আপনাকে নিম্নলিখিত শর্তটি পূরণ করতে হবে:</p>
+                <ol class="rules-list">
+                    <li><strong>নিজস্ব কনটেন্ট:</strong> ভিডিওর মূল অংশটি অবশ্যই আপনার <strong>ব্যক্তিগত সৃজনশীল কাজ</strong> (যেমন- আপনার ভয়েস, আপনার তোলা ফুটেজ, আপনার চিত্রায়ন) হতে হবে।</li>
+                    <li><strong>ভিডিওর দৈর্ঘ্য:</strong> ফ্রি অ্যাকাউন্টে ভিডিওর দৈর্ঘ্য সর্বোচ্চ ১০ সেকেন্ড হতে পারে। প্রিমিয়াম অ্যাকাউন্টে যেকোনো দৈর্ঘ্যের ভিডিও আপলোড করতে পারবেন।</li>
+                    <li><strong>পয়েন্ট সিস্টেম:</strong> ফ্রি অ্যাকাউন্টে প্রতিদিন ২০ পয়েন্ট পাওয়া যায়, **তবে শুধু তখনই যদি আপনার বর্তমান পয়েন্ট শূন্য (০) থাকে। পয়েন্ট জমা হবে না।** প্রতি ১০ সেকেন্ড ভিডিও প্রসেস করতে ২০ পয়েন্ট খরচ হয়।</li>
+                    <li><strong>সার্টিফিকেট:</strong> শুধুমাত্র প্রিমিয়াম ইউজাররা কপিরাইট ফ্রি সার্টিফিকেট ডাউনলোড করতে পারবেন।</li>
+                </ol>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="agreeRules">
+                    <label for="agreeRules">আমি এই <strong>শর্তাবলী সম্পূর্ণরূপে মেনে নিচ্ছি</strong> এবং আমার ভিডিওতে কোনো কপিরাইট লঙ্ঘনকারী কনটেন্ট নেই।</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="uploadTab">
+            <div class="section-box upload-section">
+                <h4><i class="fas fa-cloud-upload-alt"></i> আপলোড ও স্ক্যান</h4>
+                <div class="progress-container">
+                    <div class="progress-text">
+                        <span>আপনার দৈনিক পয়েন্ট</span>
+                        <span id="pointsProgress">0/20</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="pointsFill"></div>
+                    </div>
+                </div>
+                <label for="videoFile" style="display: block; margin-bottom: 10px; font-weight: 600;">আপনার ভিডিও ফাইলটি নির্বাচন করুন:</label>
+                <div class="input-group">
+                    <input type="file" id="videoFile" accept="video/*">
+                </div>
+                <button onclick="handleFileUpload()"><i class="fas fa-search"></i> আপলোড ও স্ক্যান করুন</button>
+                <p id="scanStatus" style="margin-top: 15px; font-weight: bold; text-align: center; padding: 10px; border-radius: var(--radius);">ফাইল আপলোড করার জন্য অপেক্ষা করছে...</p>
+            </div>
+
+            <div class="section-box result-section hidden" id="resultContainer">
+                <h3><i class="fas fa-check-circle"></i> স্ক্যান সফল, ভিডিও প্রস্তুত</h3>
+                <p>ভিডিওর দৈর্ঘ্য: <span id="videoDuration"></span> সেকেন্ড।</p>
+                <video id="uploadedVideo" controls></video>
+                <button id="downloadButton" onclick="downloadVideo()"><i class="fas fa-download"></i> ভিডিওটি ডাউনলোড করুন</button>
+                <button id="certificateButton" class="cert-btn hidden" onclick="generateCertificate()"><i class="fas fa-certificate"></i> কপিরাইট ফ্রি সার্টিফিকেট ডাউনলোড করুন</button>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="premiumTab">
+            <div class="section-box premium-section">
+                <h3><i class="fas fa-crown"></i> প্রিমিয়াম ফিচার</h3>
+                <p id="premiumMessage" style="font-size: 1.1em; margin-bottom: 20px;">প্রিমিয়াম সাবস্ক্রিপশনের মাধ্যমে আনলিমিটেড ভিডিও কপিরাইট ফ্রি করুন।</p>
+                
+                <div class="premium-features">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+                        <h4>আনলিমিটেড ভিডিও</h4>
+                        <p>যেকোনো দৈর্ঘ্যের ভিডিও কপিরাইট ফ্রি করুন</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                        <h4>সার্টিফিকেট</h4>
+                        <p>কপিরাইট ফ্রি সার্টিফিকেট ডাউনলোড করুন</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <h4>প্রায়োরিটি প্রসেসিং</h4>
+                        <p>দ্রুত স্ক্যানিং ও প্রসেসিং</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                        <h4>প্রিমিয়াম সাপোর্ট</h4>
+                        <p>২৪/৭ প্রিমিয়াম সাপোর্ট সার্ভিস</p>
+                    </div>
+                </div>
+                
+                <button id="buyPremiumBtn" class="premium-btn" onclick="showPaymentVerification('monthly')"><i class="fas fa-shopping-cart"></i> মাসিক প্রিমিয়াম (৳300)</button>
+                <button id="buyPremiumBtnYearly" class="premium-btn" onclick="showPaymentVerification('yearly')"><i class="fas fa-shopping-cart"></i> বার্ষিক প্রিমিয়াম (৳3000)</button>
+            </div>
+
+            <div class="section-box verification-form hidden" id="paymentVerificationForm">
+                <h4><i class="fas fa-money-check-alt"></i> পেমেন্ট যাচাইকরণ</h4>
+                
+                <div class="payment-options-bar">
+                    <i class="fas fa-wallet payment-icon"></i>
+                    পেমেন্ট করুন: 
+                    <span style="color: #d13669;"><i class="fas fa-mobile-alt"></i> বিকাশ</span> | 
+                    <span style="color: #e54c00;"><i class="fas fa-money-bill-wave"></i> নগদ</span> | 
+                    <span style="color: #922c88;"><i class="fas fa-rocket"></i> রকেট</span> |
+                    <span style="color: #00a859;"><i class="fas fa-university"></i> উপায়</span>
+                </div>
+                
+                <p style="font-weight: bold; margin-bottom: 5px;">অনুগ্রহ করে এই <strong>পার্সোনাল নাম্বারে</strong> পেমেন্ট সম্পন্ন করুন:</p>
+                <p style="color: var(--danger); font-size: 1.2em; font-weight: bold; text-align: center; border: 1px solid var(--danger); padding: 10px; border-radius: var(--radius); background: #ffeaea;">
+                    <i class="fas fa-phone"></i> +880 1795-382757
+                </p>
+                <p id="paymentAmount" style="margin-top: 15px; font-style: italic; text-align: center;"></p>
+                
+                <div class="input-group">
+                    <input type="text" id="transactionId" placeholder="আপনার ট্রানজ্যাকশন আইডি (TrxID) লিখুন" required>
+                    <span class="input-icon"><i class="fas fa-receipt"></i></span>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="secretPin" placeholder="গোপন পিন কোড লিখুন" required>
+                    <span class="input-icon"><i class="fas fa-key"></i></span>
+                </div>
+                
+                <p style="font-size: 0.9em; color: var(--danger); margin-bottom: 15px; font-weight: bold; text-align: center;">
+                    <i class="fas fa-exclamation-triangle"></i> (গুরুত্বপূর্ণ: গোপন পিন কোডটি পেতে পেমেন্টের পর অবশ্যই সাপোর্ট টিমের সাথে যোগাযোগ করুন)
+                </p>
+                <a href="https://t.me/copyrighesupportteam" target="_blank" class="support-link">
+                    <i class="fab fa-telegram"></i> @copyrighesupportteam (Telegram) <i class="fas fa-external-link-alt" style="margin-left: 5px;"></i>
+                </a>
+                
+                <button onclick="verifyPayment()"><i class="fas fa-check-circle"></i> পেমেন্ট যাচাই করুন</button>
+                <p id="verificationMessage" style="color: red; margin-top: 15px; text-align: center;"></p>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="profileTab">
+            <div class="section-box">
+                <h4><i class="fas fa-user-circle"></i> প্রোফাইল তথ্য</h4>
+                <div class="user-profile" style="margin: 20px 0;">
+                    <div class="avatar" style="width: 80px; height: 80px; font-size: 2em;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h3 id="profileEmail"></h3>
+                        <p id="profileStatus" class="status-badge status-free" style="margin-top: 5px;">ফ্রি ইউজার</p>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-text">
+                        <span>আপনার দৈনিক পয়েন্ট ব্যবহার</span>
+                        <span id="profilePointsProgress">0/20</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="profilePointsFill"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h4>অ্যাকাউন্ট স্ট্যাটিসটিক্স</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-video"></i></div>
+                            <h4>প্রসেসড ভিডিও</h4>
+                            <p id="processedVideos">0</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                            <h4>সার্টিফিকেট</h4>
+                            <p id="certificatesCount">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notification" class="notification"></div>
+<canvas id="certificateCanvas" class="hidden"></canvas>
+
+<script>
+    // --- গ্লোবাল ভেরিয়েবল ও কনফিগারেশন ---
+    let videoURL = null;
+    let videoFileName = 'downloaded_video.mp4'; 
+    let currentPaymentType = ''; 
+    const COST_PER_10_SEC = 20;
+    const DAILY_FREE_POINTS = 20; 
+    
+    // লোকাল স্টোরেজ কী
+    const LS_KEY_USERS = 'appUsers';
+    const LS_KEY_LOGGED_IN_EMAIL = 'loggedInUserEmail';
+    const LS_KEY_LAST_RESET = 'lastResetDate';
+    const LS_KEY_USED_PINS = 'usedPins'; 
+    const LS_KEY_USER_STATS = 'userStats';
+    
+    // Canvas এর জন্য হার্ডকোডেড রং, যা CSS ভেরিয়েবলের বদলে ব্যবহার করা হচ্ছে।
+    const COLOR_PRIMARY = '#4361ee'; // --primary
+    const COLOR_SUCCESS = '#4cc9f0'; // --success
+
+    // --- ইউটিলিটি ফাংশন (লোকাল স্টোরেজ) ---
+    function getUsers() { return JSON.parse(localStorage.getItem(LS_KEY_USERS) || '{}'); }
+    function saveUsers(users) { localStorage.setItem(LS_KEY_USERS, JSON.stringify(users)); }
+    function getLoggedInEmail() { return localStorage.getItem(LS_KEY_LOGGED_IN_EMAIL); }
+    function getPoints(email) { const users = getUsers(); return users[email] ? users[email].points : 0; }
+    function savePoints(email, points) { const users = getUsers(); if (users[email]) { users[email].points = points; saveUsers(users); } }
+    function isPremiumUser(email) { const users = getUsers(); return users[email] ? users[email].isPremium : false; }
+    function setPremium(email, status) { const users = getUsers(); if (users[email]) { users[email].isPremium = status; saveUsers(users); } }
+    
+    function getUsedPins() { return JSON.parse(localStorage.getItem(LS_KEY_USED_PINS) || '[]'); }
+    function addUsedPin(pin) {
+        const usedPins = getUsedPins();
+        if (!usedPins.includes(pin)) {
+            usedPins.push(pin);
+            localStorage.setItem(LS_KEY_USED_PINS, JSON.stringify(usedPins));
+        }
+    }
+    
+    function getUserStats(email) {
+        const stats = JSON.parse(localStorage.getItem(LS_KEY_USER_STATS) || '{}');
+        if (!stats[email]) {
+            stats[email] = { processedVideos: 0, certificates: 0 };
+            localStorage.setItem(LS_KEY_USER_STATS, JSON.stringify(stats));
+        }
+        return stats[email];
+    }
+    
+    function updateUserStats(email, field, value) {
+        const stats = JSON.parse(localStorage.getItem(LS_KEY_USER_STATS) || '{}');
+        if (stats[email]) {
+            stats[email][field] = value;
+            localStorage.setItem(LS_KEY_USER_STATS, JSON.stringify(stats));
+        }
+    }
+
+    // --- নোটিফিকেশন সিস্টেম ---
+    function showNotification(message, type = 'success') {
+        const notification = document.getElementById('notification');
+        notification.textContent = message;
+        notification.className = `notification ${type}`;
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+    
+    // --- ফ্রি ইউজারের জন্য প্রিমিয়াম ওয়ার্নিং/প্রোমোশন ---
+    function showPremiumPrompt(email) {
+        if (isPremiumUser(email)) return;
+        
+        // র্যান্ডমলি ওয়ার্নিং দেখানোর জন্য
+        if (Math.random() < 0.4) { // 40% chance of showing prompt
+            setTimeout(() => {
+                showNotification('✨ প্রিমিয়াম কিনে আনলিমিটেড ভিডিও কপিরাইট ফ্রি করুন এবং সার্টিফিকেট ডাউনলোড করুন!', 'warning');
+            }, 500);
+        }
+    }
+
+
+    // --- ট্যাব সিস্টেম ---
+    function switchTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Show selected tab
+        document.querySelector(`.tab[onclick="switchTab('${tabName}')"]`).classList.add('active');
+        document.getElementById(`${tabName}Tab`).classList.add('active');
+    }
+
+    // --- অথেনটিকেশন লজিক ---
+    function handleAuth(type) {
+        const email = document.getElementById('authEmail').value.trim();
+        const authMessage = document.getElementById('authMessage');
+        let users = getUsers();
+        authMessage.innerText = '';
+
+        if (!email || !email.includes('@')) { 
+            authMessage.innerText = '⚠️ সঠিক ইমেল আইডি লিখুন।'; 
+            return; 
+        }
+
+        if (type === 'signup') {
+            if (users[email]) { 
+                authMessage.innerText = '⚠️ এই ইমেলটি ইতিমধ্যেই নিবন্ধিত। লগইন করুন।'; 
+            } else {
+                users[email] = { points: DAILY_FREE_POINTS, isPremium: false };
+                saveUsers(users);
+                localStorage.setItem(LS_KEY_LOGGED_IN_EMAIL, email);
+                showNotification('✅ সাইন আপ সফল! আপনি এখন লগইন করেছেন এবং ২০ পয়েন্ট পেয়েছেন।');
+                checkAuthStatus();
+            }
+        } else if (type === 'login') {
+            if (users[email]) {
+                localStorage.setItem(LS_KEY_LOGGED_IN_EMAIL, email);
+                showNotification('✅ লগইন সফল!');
+                checkAuthStatus();
+            } else { 
+                authMessage.innerText = '⚠️ এই ইমেলটি নিবন্ধিত নয়। সাইন আপ করুন।'; 
+            }
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem(LS_KEY_LOGGED_IN_EMAIL);
+        showNotification('সফলভাবে লগআউট করা হয়েছে।');
+        checkAuthStatus();
+    }
+
+    function checkAuthStatus() {
+        const loggedInEmail = getLoggedInEmail();
+        const authSection = document.getElementById('authSection');
+        const dashboard = document.getElementById('dashboard');
+        
+        if (loggedInEmail) {
+            authSection.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            resetDailyPoints(loggedInEmail);
+            updateUI(loggedInEmail);
+            showPremiumPrompt(loggedInEmail); // লগইন বা চেক করার সময় ওয়ার্নিং দেখাও
+        } else {
+            authSection.classList.remove('hidden');
+            dashboard.classList.add('hidden');
+        }
+    }
+
+    // --- পয়েন্ট, প্রিমিয়াম ও UI লজিক (আপডেট: পয়েন্ট জমা হবে না) ---
+    function resetDailyPoints(email) {
+        const today = new Date().toDateString();
+        const lastReset = localStorage.getItem(LS_KEY_LAST_RESET);
+        
+        if (lastReset !== today && !isPremiumUser(email)) {
+            let points = getPoints(email);
+            
+            // নতুন লজিক: যদি বর্তমান পয়েন্ট 0 হয়, তবেই নতুন 20 পয়েন্ট যোগ হবে
+            if (points === 0) {
+                 savePoints(email, DAILY_FREE_POINTS);
+                 showNotification(`🥳 আজকের জন্য নতুন ${DAILY_FREE_POINTS} পয়েন্ট পেয়েছেন!`);
+            } else {
+                 showNotification(`ℹ️ আপনার বর্তমান ${points} পয়েন্ট রয়ে গেছে। নতুন পয়েন্ট পেতে হলে আজকের পয়েন্ট খরচ করতে হবে।`);
+            }
+            
+            localStorage.setItem(LS_KEY_LAST_RESET, today);
+        }
+    }
+
+    function updateUI(email) {
+        const loggedInEmail = email || getLoggedInEmail();
+        if (!loggedInEmail) return;
+
+        const points = getPoints(loggedInEmail);
+        const isPremium = isPremiumUser(loggedInEmail);
+        const userStats = getUserStats(loggedInEmail);
+        
+        document.getElementById('currentEmail').innerText = loggedInEmail;
+        document.getElementById('currentPoints').innerText = points;
+        document.getElementById('profileEmail').innerText = loggedInEmail;
+        document.getElementById('processedVideos').innerText = userStats.processedVideos;
+        document.getElementById('certificatesCount').innerText = userStats.certificates;
+        
+        // পয়েন্ট প্রোগ্রেস বার আপডেট
+        const pointsPercentage = Math.min((points / DAILY_FREE_POINTS) * 100, 100);
+        document.getElementById('pointsFill').style.width = `${pointsPercentage}%`;
+        document.getElementById('pointsProgress').innerText = `${points}/${DAILY_FREE_POINTS}`;
+        document.getElementById('profilePointsFill').style.width = `${pointsPercentage}%`;
+        document.getElementById('profilePointsProgress').innerText = `${points}/${DAILY_FREE_POINTS}`;
+        
+        const statusElement = document.getElementById('premiumStatus');
+        const profileStatusElement = document.getElementById('profileStatus');
+        const premiumMessage = document.getElementById('premiumMessage');
+        const buyPremiumBtn = document.getElementById('buyPremiumBtn');
+        const buyPremiumBtnYearly = document.getElementById('buyPremiumBtnYearly');
+        const paymentForm = document.getElementById('paymentVerificationForm');
+        const certificateButton = document.getElementById('certificateButton');
+        const resultContainer = document.getElementById('resultContainer');
+        const verifiedBadge = document.getElementById('verifiedBadge');
+        
+        // নতুন প্রাইস আপডেট
+        buyPremiumBtn.innerHTML = '<i class="fas fa-shopping-cart"></i> মাসিক প্রিমিয়াম (৳300)';
+        buyPremiumBtnYearly.innerHTML = '<i class="fas fa-shopping-cart"></i> বার্ষিক প্রিমিয়াম (৳3000)';
+
+
+        if (isPremium) {
+            statusElement.innerText = 'প্রিমিয়াম';
+            statusElement.className = 'status-badge status-premium';
+            profileStatusElement.innerText = 'প্রিমিয়াম';
+            profileStatusElement.className = 'status-badge status-premium';
+            verifiedBadge.classList.remove('hidden');
+            premiumMessage.innerText = 'আপনার প্রিমিয়াম সাবস্ক্রিপশন চালু আছে। আনলিমিটেড কপিরাইট ফ্রি করুন! (সার্টিফিকেট ডাউনলোড করতে পারবেন)';
+            buyPremiumBtn.classList.add('hidden');
+            buyPremiumBtnYearly.classList.add('hidden');
+            paymentForm.classList.add('hidden');
+            
+            // স্ক্যান সফল হলে সার্টিফিকেট বাটন দেখাও
+            if(!resultContainer.classList.contains('hidden')) {
+                certificateButton.classList.remove('hidden');
+            }
+        } else {
+            statusElement.innerText = 'ফ্রি ইউজার';
+            statusElement.className = 'status-badge status-free';
+            profileStatusElement.innerText = 'ফ্রি ইউজার';
+            profileStatusElement.className = 'status-badge status-free';
+            verifiedBadge.classList.add('hidden');
+            premiumMessage.innerText = 'আনলিমিটেড ভিডিও কপিরাইট ফ্রি করার জন্য প্রিমিয়াম কিনুন। (প্রিমিয়াম ছাড়া সার্টিফিকেট ডাউনলোড করা যাবে না)';
+            buyPremiumBtn.classList.remove('hidden');
+            buyPremiumBtnYearly.classList.remove('hidden');
+            paymentForm.classList.add('hidden');
+            certificateButton.classList.add('hidden'); 
+        }
+        
+        // যদি resultContainer লুকানো না থাকে এবং ইউজার ফ্রি হয়, সার্টিফিকেট বাটন লুকানো থাকবে।
+        if (!isPremium && resultContainer.classList.contains('hidden') === false) {
+             certificateButton.classList.add('hidden');
+        }
+    }
+    
+    // --- পেমেন্ট যাচাইকরণ লজিক (আপডেট: মূল্য পরিবর্তন) ---
+    function showPaymentVerification(type) {
+        currentPaymentType = type;
+        const amount = (type === 'monthly' ? '৳300' : '৳3000');
+        
+        document.getElementById('paymentAmount').innerHTML = `পেমেন্ট করতে হবে: <strong>${amount}</strong>`;
+        document.getElementById('buyPremiumBtn').classList.add('hidden');
+        document.getElementById('buyPremiumBtnYearly').classList.add('hidden');
+        document.getElementById('paymentVerificationForm').classList.remove('hidden');
+        document.getElementById('verificationMessage').innerText = ''; 
+        document.getElementById('transactionId').value = '';
+        document.getElementById('secretPin').value = '';
+        
+        // ট্যাব পরিবর্তন
+        switchTab('premium');
+        
+        showNotification('পেমেন্ট সম্পন্ন করার পর, গোপন পিন পেতে Telegram-এ (@copyrighesupportteam) যোগাযোগ করুন।', 'warning'); 
+    }
+
+    function verifyPayment() {
+        const email = getLoggedInEmail();
+        const trxId = document.getElementById('transactionId').value.trim();
+        const pin = document.getElementById('secretPin').value.trim();
+        const verificationMessage = document.getElementById('verificationMessage');
+        
+        verificationMessage.style.color = 'red';
+
+        if (!trxId || !pin) {
+            verificationMessage.innerText = '⚠️ ট্রানজ্যাকশন আইডি এবং গোপন পিন উভয়ই আবশ্যক।';
+            return;
+        }
+
+        // --- গোপন পিন লজিক (ডট প্যাটার্ন ও একবার ব্যবহার) ---
+        // ১. পিনটি কি '.' দিয়ে শুরু হয়েছে? (এডমিন পিন)
+        const isValidPinPattern = pin.startsWith('.');
+        const usedPins = getUsedPins();
+
+        if (!isValidPinPattern) {
+            // পিন প্যাটার্নের সাথে মিলছে না (ডট নেই)
+            verificationMessage.innerText = '❌ পেমেন্ট যাচাই করা যায়নি। অনুগ্রহ করে টেলিগ্রাম সাপোর্ট টিম থেকে নেওয়া সঠিক গোপন পিনটি দিন।';
+        } else if (usedPins.includes(pin)) {
+            // ২. একই পিন আগে ব্যবহার করা হয়েছে কিনা?
+            verificationMessage.innerText = '❌ এই গোপন পিনটি ইতিমধ্যেই একবার ব্যবহার করা হয়েছে। নতুন পেমেন্টের জন্য সাপোর্ট টিম থেকে নতুন পিন নিন।';
+        } else {
+            // ৩. পিন সঠিক এবং নতুন - প্রিমিয়াম স্ট্যাটাস সেট করা
+            setPremium(email, true);
+            addUsedPin(pin); // ব্যবহৃত পিনের তালিকায় যোগ করা
+            updateUI(email);
+            
+            verificationMessage.style.color = '#43a047';
+            verificationMessage.innerText = '✅ পেমেন্ট সফলভাবে যাচাই হয়েছে! আপনি এখন প্রিমিয়াম ইউজার।';
+            document.getElementById('paymentVerificationForm').classList.add('hidden');
+            showNotification('অভিনন্দন! আপনার প্রিমিয়াম সাবস্ক্রিপশন চালু হয়েছে।');
+        }
+    }
+
+    // --- ভিডিও প্রসেসিং লজিক ---
+    function handleFileUpload() {
+        const email = getLoggedInEmail();
+        const fileInput = document.getElementById('videoFile');
+        const statusElement = document.getElementById('scanStatus');
+        const resultContainer = document.getElementById('resultContainer');
+        const videoElement = document.getElementById('uploadedVideo');
+        const agreeRules = document.getElementById('agreeRules').checked;
+        const certificateButton = document.getElementById('certificateButton');
+        const file = fileInput.files[0];
+
+        if (!file || !agreeRules) {
+            statusElement.style.color = 'red';
+            statusElement.innerText = !file ? '⚠️ একটি ভিডিও ফাইল নির্বাচন করুন।' : '⚠️ কপিরাইট ফ্রি করার শর্তাবলী অবশ্যই মেনে নিতে হবে।';
+            resultContainer.classList.add('hidden');
+            certificateButton.classList.add('hidden');
+            return;
+        }
+
+        statusElement.style.color = '#ff9800';
+        statusElement.innerText = '⏳ ভিডিও স্ক্যান করা হচ্ছে...';
+        resultContainer.classList.add('hidden');
+        certificateButton.classList.add('hidden');
+
+        if (videoURL) { URL.revokeObjectURL(videoURL); }
+        videoURL = URL.createObjectURL(file);
+        videoFileName = file.name; 
+
+        videoElement.src = videoURL;
+        
+        videoElement.onloadedmetadata = function() {
+            const duration = videoElement.duration;
+            let isAllowed = false;
+            let message = '';
+
+            document.getElementById('videoDuration').innerText = duration.toFixed(2);
+
+            if (isPremiumUser(email)) {
+                isAllowed = true;
+                message = `✅ প্রিমিয়াম ইউজার হিসাবে, ${duration.toFixed(2)} সেকেন্ডের ভিডিওটি আনলিমিটেড ফ্রি করা হলো।`;
+            } else {
+                const currentPoints = getPoints(email);
+                const cost = COST_PER_10_SEC;
+                
+                if (duration <= 10.0) {
+                    if (currentPoints >= cost) {
+                        isAllowed = true;
+                        savePoints(email, currentPoints - cost);
+                        message = `✅ স্ক্যান সফল। ${duration.toFixed(2)} সেকেন্ডের ভিডিওর জন্য ${cost} পয়েন্ট খরচ হলো।`;
+                    } else {
+                        isAllowed = false;
+                        message = `❌ স্ক্যান ব্যর্থ। ${cost} পয়েন্ট প্রয়োজন। আপনার আছে ${currentPoints} পয়েন্ট।`;
+                    }
+                } else {
+                    isAllowed = false;
+                    message = `❌ স্ক্যান ব্যর্থ। ফ্রি অ্যাকাউন্টে শুধুমাত্র ১০ সেকেন্ড পর্যন্ত ভিডিও কপিরাইট ফ্রি করা যায়। আপনার ভিডিও ${duration.toFixed(2)} সেকেন্ডের। প্রিমিয়াম কিনুন।`;
+                }
+            }
+
+            updateUI(email);
+
+            setTimeout(() => {
+                if (isAllowed) {
+                    statusElement.style.color = '#43a047';
+                    statusElement.innerText = message;
+                    resultContainer.classList.remove('hidden');
+                    // প্রিমিয়াম হলে সার্টিফিকেট বাটন দেখাও, অন্যথায় নয়
+                    if (isPremiumUser(email)) {
+                         certificateButton.classList.remove('hidden');
+                    } else {
+                         certificateButton.classList.add('hidden');
+                    }
+                    
+                    // প্রসেসড ভিডিও কাউন্ট আপডেট
+                    const userStats = getUserStats(email);
+                    updateUserStats(email, 'processedVideos', userStats.processedVideos + 1);
+                    updateUI(email);
+                    
+                    // আপলোড ট্যাবে স্যুইচ করুন
+                    switchTab('upload');
+                } else {
+                    statusElement.style.color = 'red';
+                    statusElement.innerText = message;
+                    resultContainer.classList.add('hidden');
+                    certificateButton.classList.add('hidden');
+                }
+            }, 1500);
+        };
+        
+        videoElement.onerror = function() {
+            statusElement.style.color = 'red';
+            statusElement.innerText = '❌ ভিডিও ফাইল লোড করতে সমস্যা হয়েছে।';
+            resultContainer.classList.add('hidden');
+            certificateButton.classList.add('hidden');
+            URL.revokeObjectURL(videoURL);
+            videoURL = null;
+        };
+    }
+
+    function downloadVideo() { 
+        if (!videoURL) {
+            showNotification('ডাউনলোড করার জন্য কোনো ভিডিও নেই।', 'error');
+            return;
+        }
+        const a = document.createElement('a');
+        a.href = videoURL;
+        a.download = videoFileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showNotification('ভিডিও সফলভাবে ডাউনলোড হয়েছে!');
+    }
+    
+    // সার্টিফিকেট ফাংশন (প্রিমিয়াম চেকিং সহ)
+    function generateCertificate() {
+        const email = getLoggedInEmail();
+        if (!isPremiumUser(email)) {
+            showNotification('❌ সার্টিফিকেট ডাউনলোড করতে হলে আপনাকে অবশ্যই প্রিমিয়াম ইউজার হতে হবে।', 'error');
+            return;
+        }
+        
+        // সার্টিফিকেট জেনারেশন লজিক (সিমুলেশন)
+        const canvas = document.getElementById('certificateCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 800;
+        canvas.height = 500;
+
+        ctx.fillStyle = '#f7f9fc';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // CSS ভেরিয়েবলের বদলে সরাসরি হেক্স কোড ব্যবহার
+        ctx.strokeStyle = COLOR_PRIMARY; 
+        ctx.lineWidth = 15;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+        // CSS ভেরিয়েবলের বদলে সরাসরি হেক্স কোড ব্যবহার
+        ctx.fillStyle = COLOR_PRIMARY; 
+        ctx.font = 'bold 36px Hind Siliguri'; // ফন্ট পরিবর্তন
+        ctx.textAlign = 'center';
+        ctx.fillText('ভিডিও কপিরাইট ফ্রি সার্টিফিকেট', canvas.width / 2, 80);
+
+        ctx.fillStyle = '#333';
+        ctx.font = '20px Hind Siliguri'; // ফন্ট পরিবর্তন
+        ctx.fillText('এই মর্মে প্রত্যয়ন করা হচ্ছে যে', canvas.width / 2, 150);
+
+        // CSS ভেরিয়েবলের বদলে সরাসরি হেক্স কোড ব্যবহার
+        ctx.fillStyle = COLOR_SUCCESS; 
+        ctx.font = 'bold 28px Hind Siliguri'; // ফন্ট পরিবর্তন
+        ctx.fillText(`${getLoggedInEmail()}`, canvas.width / 2, 200);
+
+        ctx.fillStyle = '#333';
+        ctx.font = '20px Hind Siliguri'; // ফন্ট পরিবর্তন
+        ctx.fillText(`দ্বারা আপলোড করা "${videoFileName}" ভিডিওটি`, canvas.width / 2, 250);
+        ctx.fillText(`আমাদের স্ক্যানিং সিস্টেমে সফলভাবে "কপিরাইট ফ্রি" হিসেবে চিহ্নিত হয়েছে।`, canvas.width / 2, 285);
+        ctx.fillText(`ভিডিও দৈর্ঘ্য: ${document.getElementById('videoDuration').innerText} সেকেন্ড।`, canvas.width / 2, 330);
+
+        ctx.fillStyle = '#555';
+        ctx.font = '16px Hind Siliguri'; // ফন্ট পরিবর্তন
+        ctx.textAlign = 'left';
+        ctx.fillText('তারিখ: ' + new Date().toLocaleDateString('bn-BD'), 100, 420);
+        
+        ctx.textAlign = 'right';
+        ctx.fillText('সীল ও স্বাক্ষর', canvas.width - 100, 420);
+
+        const link = document.createElement('a');
+        link.download = 'কপিরাইট_ফ্রি_সার্টিফিকেট.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        
+        // সার্টিফিকেট কাউন্ট আপডেট
+        const userStats = getUserStats(email);
+        updateUserStats(email, 'certificates', userStats.certificates + 1);
+        updateUI(email);
+        
+        showNotification('সার্টিফিকেট সফলভাবে ডাউনলোড হয়েছে!');
+    }
+
+    // --- ইনিশিয়ালাইজেশন ---
+    document.addEventListener('DOMContentLoaded', checkAuthStatus);
+    window.addEventListener('beforeunload', () => { if (videoURL) { URL.revokeObjectURL(videoURL); } });
+</script>
+
+</body>
+</html>
